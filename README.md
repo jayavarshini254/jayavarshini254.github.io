@@ -2,4 +2,4 @@
 
 My portfolio website: https://jayavarshini254.github.io
 
-Built with HTML, CSS, JavaScript and Three.js.
+Built with HTML, CSS and JavaScript.
