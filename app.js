@@ -47,7 +47,7 @@ all('[data-replay]').forEach(a=>a.addEventListener('click',e=>{if(calm)return;e.
 
 /* ---------- project ring ---------- */
 {const G=$('globe'),ps=all('.p',G),n=ps.length;let a=0,goal=0,drag=null,moved=0,hover=false,seen=false,front=-1,idle=0;
- const lay=()=>{const w=ps[0].offsetWidth,R=Math.min(innerWidth*.36,470),sm=small();ps.forEach((p,i)=>{const t=(i-a)*6.2832/n,z=Math.cos(t),x=Math.sin(t)*(sm?w*.82:Math.max(R,w*.95)),d=(z+1)/2,s=mix(.5,1,d**1.1);p.style.transform=`translate3d(${x}px,${(1-d)*-46}px,${(z-1)*160}px) rotateY(${-Math.sin(t)*20}deg) scale(${s})`;p.style.zIndex=Math.round(d*100);p.style.filter=d>.985?'none':`brightness(${mix(.28,1,d**1.6)})`});
+ const lay=()=>{const w=ps[0].offsetWidth,R=Math.min(innerWidth*.36,470),sm=small();ps.forEach((p,i)=>{const t=(i-a)*6.2832/n,z=Math.cos(t),x=Math.sin(t)*(sm?w*.82:Math.max(R,w*.95)),d=(z+1)/2,s=mix(.62,1,d);p.style.transform=`translate3d(${x}px,${(1-d)*-46}px,${(z-1)*160}px) rotateY(${-Math.sin(t)*20}deg) scale(${s})`;p.style.zIndex=Math.round(d*100);p.style.filter=d>.985?'none':`brightness(${mix(.58,1,d)})`});
   const f=((Math.round(a)%n)+n)%n;if(f!==front){front=f;ps.forEach((p,i)=>{p.classList.toggle('front',i===f);all('a',p).forEach(l=>l.tabIndex=i===f?0:-1)});$('which').textContent=ps[f].getAttribute('aria-label')}};
  const step=d=>{goal=Math.round(goal)+d;idle=performance.now()+4500;kick()};let on=false;const loop=()=>{const d=goal-a;a+=d*(drag?.35:.075);lay();if(Math.abs(d)>.0005||drag){requestAnimationFrame(loop)}else{a=goal;lay();on=false}};const kick=()=>{if(calm){a=goal;lay();return}if(!on){on=true;requestAnimationFrame(loop)}};
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
